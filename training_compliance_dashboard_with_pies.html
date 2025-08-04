@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Compliance Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #f7fbfe;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      color: #1c1c28;
+      margin: 0;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .kpi-section, .chart-section, .top-teams-section {
+      margin-bottom: 2rem;
+    }
+    .kpis, .team-container, .charts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .kpi, .team-card, .chart-box {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      flex: 1 1 200px;
+      max-width: 300px;
+    }
+    .kpi .label {
+      font-size: 1rem;
+      color: #555;
+    }
+    .kpi .value {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .top-teams-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .rank {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    .percent {
+      font-size: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .gold { background-color: #c7f0e1; }
+    .silver { background-color: #f6d1d8; }
+    .bronze { background-color: #e3f4d7; }
+    .chart-box {
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 1rem;
+    }
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    @media (max-width: 768px) {
+      .kpi, .team-card, .chart-box {
+        flex: 1 1 100%;
+        max-width: none;
+      }
+      body {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>📊 Training Compliance Dashboard</h1>
+<div class="kpi-section">
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Total Completion</div>
+      <div class="value" id="kpiTotal">--%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Safety Training</div>
+      <div class="value" id="kpiSafety">--%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">ACE Training</div>
+      <div class="value" id="kpiACE">--%</div>
+    </div>
+  </div>
+</div>
+<div class="top-teams-section">
+  <h2>🏆 Top 3 Performing Teams</h2>
+  <div class="team-container">
+    <div class="team-card gold">
+      <div class="rank">🥇 1st</div>
+      <div class="team-name">GBL2</div>
+      <div class="percent">92%</div>
+    </div>
+    <div class="team-card silver">
+      <div class="rank">🥈 2nd</div>
+      <div class="team-name">Server Repairs</div>
+      <div class="percent">89%</div>
+    </div>
+    <div class="team-card bronze">
+      <div class="rank">🥉 3rd</div>
+      <div class="team-name">Workshop</div>
+      <div class="percent">86%</div>
+    </div>
+  </div>
+</div>
+<div class="chart-section">
+  <div class="charts">
+    <div class="chart-box"><canvas id="chartTotal"></canvas></div>
+    <div class="chart-box"><canvas id="chartSafety"></canvas></div>
+    <div class="chart-box"><canvas id="chartACE"></canvas></div>
+  </div>
+</div>
+
+<div class="chart-section">
+  <h2 style="text-align:center;">Compliance by Location</h2>
+  <div class="charts">
+    <div class="chart-box"><canvas id="pieGBL1"></canvas></div>
+    <div class="chart-box"><canvas id="pieGBL2"></canvas></div>
+    <div class="chart-box"><canvas id="pieGBL3"></canvas></div>
+    <div class="chart-box"><canvas id="pieGBL4"></canvas></div>
+    <div class="chart-box"><canvas id="pieGBL5"></canvas></div>
+    <div class="chart-box"><canvas id="pieServer"></canvas></div>
+  </div>
+</div>
+
+<script>
+function createSegmentedPieChart(id, labels, values, colors) {
+  new Chart(document.getElementById(id), {
+    type: 'pie',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: colors
+      }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+}
+
+// Mock Data Example
+createSegmentedPieChart('pieGBL1', ['Completed', 'Outstanding', 'Past Due'], [84, 10, 6], ['#00cc44', '#ffcc00', '#ff4444']);
+createSegmentedPieChart('pieGBL2', ['Completed', 'Outstanding', 'Past Due'], [86, 8, 6], ['#00cc44', '#ffcc00', '#ff4444']);
+createSegmentedPieChart('pieGBL3', ['Completed', 'Outstanding', 'Past Due'], [76, 15, 9], ['#00cc44', '#ffcc00', '#ff4444']);
+createSegmentedPieChart('pieGBL4', ['Completed', 'Outstanding', 'Past Due'], [79, 13, 8], ['#00cc44', '#ffcc00', '#ff4444']);
+createSegmentedPieChart('pieGBL5', ['Completed', 'Outstanding', 'Past Due'], [81, 12, 7], ['#00cc44', '#ffcc00', '#ff4444']);
+createSegmentedPieChart('pieServer', ['Completed', 'Outstanding', 'Past Due'], [85, 10, 5], ['#00cc44', '#ffcc00', '#ff4444']);
+</script>
+
+</body>
+</html>
